@@ -60,7 +60,7 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>com.example.marketfaesamain/com.example.marketfaesamain.HelloApplication
+                            <mainClass>com.example.marketfaesamain/com.example.marketfaesamain.ServicoApp
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>

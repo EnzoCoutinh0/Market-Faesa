@@ -5,13 +5,10 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
-// Classe utilitária de estilo — centraliza todas as cores e fábrica de componentes visuais
-// Todos os métodos são estáticos: não precisa criar um objeto EstiloUI para usar
+// Cores e componentes usados em todas as telas
 public class EstiloUI {
 
-    // ===== PALETA DE CORES =====
-    // Definidas como constantes para facilitar manutenção
-    // Se quiser mudar uma cor, muda aqui e reflete em todo o projeto
+    // Paleta de cores
     public static final String COR_FUNDO         = "#0f1117";
     public static final String COR_PAINEL        = "#1a1d27";
     public static final String COR_ACENTO        = "#4f8ef7";
@@ -24,8 +21,7 @@ public class EstiloUI {
     public static final String COR_SUBTEXTO      = "#6b7280";
     public static final String COR_LINHA         = "#23263a";
 
-    // ===== FÁBRICA DE BOTÕES =====
-    // Cria um botão já estilizado com cor base e efeito hover
+    // Fábrica de botões
     public static Button criarBotao(String texto, String cor, String corHover) {
         Button btn = new Button(texto);
         String estiloBase = String.format(
@@ -40,8 +36,7 @@ public class EstiloUI {
         return btn;
     }
 
-    // ===== FÁBRICA DE CAMPOS DE TEXTO =====
-    // Cria um TextField com o estilo escuro padrão do projeto
+    // Fábrica de campos de texto
     public static TextField criarCampo(String placeholder) {
         TextField tf = new TextField();
         tf.setPromptText(placeholder);
@@ -49,8 +44,7 @@ public class EstiloUI {
         return tf;
     }
 
-    // ===== FÁBRICA DE COMBOBOX =====
-    // Cria um ComboBox estilizado (usado no campo Categoria do formulário)
+    // Fábrica de combobox
     public static ComboBox<String> criarComboBox(String placeholder) {
         ComboBox<String> cb = new ComboBox<>();
         cb.setPromptText(placeholder);
@@ -59,15 +53,14 @@ public class EstiloUI {
         return cb;
     }
 
-    // ===== FÁBRICA DE RÓTULOS =====
-    // Cria um Label de label de campo com estilo secundário
+    // Fábrica de rótulos
     public static Label rotulo(String texto) {
         Label l = new Label(texto + ":");
         l.setStyle("-fx-text-fill: " + COR_SUBTEXTO + "; -fx-font-size: 12;");
         return l;
     }
 
-    // ===== ESTILO BASE DOS CAMPOS =====
+    // Estilo base dos campos
     // Método privado reutilizado internamente por criarCampo e criarComboBox
     public static String estiloCampo() {
         return "-fx-background-color: " + COR_PAINEL + ";" +

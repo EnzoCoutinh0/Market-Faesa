@@ -6,9 +6,7 @@ import java.util.List;
 
 public class BancoDados {
 
-    // Mantém o arquivo de serviços existente
     private static final String ARQUIVO_SERVICOS = "servicos.dat";
-    // Novo arquivo para os usuários
     private static final String ARQUIVO_USUARIOS = "usuarios.dat";
 
     public static void salvar(List<Servico> servicos) {

@@ -87,7 +87,7 @@ public class FormularioServico {
                 campExtra.setText(((ServicoPresencial) servicoExistente).getLocal());
             }
         } else {
-            campTipoModalidade.setValue("Digital"); // Padrão
+            campTipoModalidade.setValue("Digital");
         }
 
         Label lblErro = new Label();
@@ -115,7 +115,7 @@ public class FormularioServico {
             try { valor = Double.parseDouble(valorTxt.replace(",", ".")); } 
             catch (NumberFormatException ex) { lblErro.setText("O valor deve ser numérico. Ex: 50.00"); return; }
 
-            // Lógica de Herança: Instancia a subclasse correta dependendo da seleção
+            // cria a subclasse de acordo com a modalidade
             Servico novoServico;
             if ("Digital".equals(modalidade)) {
                 novoServico = new ServicoDigital(titulo, categoria, descricao, valor, extra);

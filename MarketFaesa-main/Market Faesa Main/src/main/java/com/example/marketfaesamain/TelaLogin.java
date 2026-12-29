@@ -84,7 +84,7 @@ public class TelaLogin {
             } else {
                 listaUsuarios.add(new Usuario(login, senha));
                 BancoDados.salvarUsuarios(listaUsuarios);
-                lblErro.setStyle("-fx-text-fill: #4CAF50;"); // Verde para sucesso
+                lblErro.setStyle("-fx-text-fill: #4CAF50;");
                 lblErro.setText("Usuário registrado com sucesso!");
                 campoSenha.clear();
             }

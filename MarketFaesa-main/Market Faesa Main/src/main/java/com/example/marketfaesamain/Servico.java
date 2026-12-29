@@ -30,8 +30,7 @@ public abstract class Servico implements Serializable {
                 .ifPresent(maiorId -> contadorId = maiorId + 1);
     }
 
-    // ====== MÉTODOS POLIMÓRFICOS ======
-    // As subclasses serão obrigadas a implementar esses métodos
+    // Métodos polimórficos
     public abstract String getTipo();
     public abstract String getDetalhesExtras();
 

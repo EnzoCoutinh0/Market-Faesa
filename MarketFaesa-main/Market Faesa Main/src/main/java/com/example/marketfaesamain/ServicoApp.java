@@ -20,25 +20,22 @@ public class ServicoApp extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        // Inicializa a Tela de Login passando a ação (Runnable) a ser executada após o sucesso
+        // a tela principal só abre depois do login
         TelaLogin telaLogin = new TelaLogin(primaryStage, () -> {
-            // Este bloco de código só roda quando o login for efetuado com sucesso
             abrirTelaPrincipal(primaryStage);
         });
 
-        // Mostra a tela de login primeiro
         telaLogin.mostrar();
     }
 
-    // Método que reconstrói a sua tela principal com todas as funcionalidades originais
     private void abrirTelaPrincipal(Stage primaryStage) {
 
-        // ===== CARREGAR DADOS =====
+        // Carregar dados
         List<Servico> dadosSalvos = BancoDados.carregar();
         listaServicos.addAll(dadosSalvos);
         Servico.sincronizarContador(dadosSalvos); // Garante IDs corretos após carregar
 
-        // ===== CABEÇALHO =====
+        // Cabeçalho
         Label titulo = new Label("MarketFaesa");
         titulo.setFont(new Font("Arial", 26));
         titulo.setStyle("-fx-font-weight: bold; -fx-text-fill: " + EstiloUI.COR_TEXTO + ";");
@@ -60,7 +57,7 @@ public class ServicoApp extends Application {
 
         VBox cabecalho = new VBox(6, tituloCabecalho, subtitulo);
 
-        // ===== BUSCA =====
+        // Busca
         FilteredList<Servico> listaFiltrada = new FilteredList<>(listaServicos, s -> true);
 
         TextField campoBusca = EstiloUI.criarCampo("Buscar por título, categoria ou descrição...");
@@ -76,13 +73,13 @@ public class ServicoApp extends Application {
             });
         });
 
-        // ===== TABELA =====
+        // Tabela
         tabela = TabelaServicos.criar(listaFiltrada);
 
-        // ===== FORMULÁRIO =====
+        // Formulário
         FormularioServico formulario = new FormularioServico(tabela, listaServicos);
 
-        // ===== BOTÕES =====
+        // Botões
         Button btnNovo    = EstiloUI.criarBotao("+ Novo Serviço", EstiloUI.COR_ACENTO,   EstiloUI.COR_ACENTO_HOVER);
         Button btnEditar  = EstiloUI.criarBotao("Editar",         EstiloUI.COR_AMARELO,  EstiloUI.COR_AMARELO_HOVER);
         Button btnRemover = EstiloUI.criarBotao("Remover",        EstiloUI.COR_VERMELHO, EstiloUI.COR_VERMELHO_HOVER);
@@ -100,14 +97,14 @@ public class ServicoApp extends Application {
 
         btnNovo.setOnAction(e -> {
             formulario.abrir(null, primaryStage);
-            BancoDados.salvar(listaServicos); // Salva após cadastro
+            BancoDados.salvar(listaServicos);
         });
 
         btnEditar.setOnAction(e -> {
             Servico selecionado = tabela.getSelectionModel().getSelectedItem();
             if (selecionado != null) {
                 formulario.abrir(selecionado, primaryStage);
-                BancoDados.salvar(listaServicos); // Salva após edição
+                BancoDados.salvar(listaServicos);
             }
         });
 
@@ -115,7 +112,7 @@ public class ServicoApp extends Application {
             Servico selecionado = tabela.getSelectionModel().getSelectedItem();
             if (selecionado != null) {
                 confirmarRemocao(selecionado);
-                BancoDados.salvar(listaServicos); // Salva após remoção
+                BancoDados.salvar(listaServicos);
             }
         });
 
@@ -125,7 +122,7 @@ public class ServicoApp extends Application {
         Separator divisor = new Separator();
         divisor.setStyle("-fx-background-color: " + EstiloUI.COR_LINHA + ";");
 
-        // ===== LAYOUT PRINCIPAL =====
+        // Layout principal
         VBox layout = new VBox(14, cabecalho, campoBusca, painelBotoes, divisor, tabela);
         layout.setPadding(new Insets(30));
         layout.setStyle("-fx-background-color: " + EstiloUI.COR_FUNDO + ";");
